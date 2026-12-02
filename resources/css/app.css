@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom sleek scrollbar in blue theme */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0b142c;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #2563eb, #0284c7);
+    border-radius: 9999px;
+}
+
+/* Red Bull inspired blue-metallic card & glow effects */
+.rb-card {
+    background: linear-gradient(145deg, rgba(11, 24, 58, 0.94), rgba(6, 14, 36, 0.97));
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    box-shadow: 0 14px 36px -12px rgba(2, 12, 38, 0.65);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.rb-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 20px 44px -12px rgba(14, 165, 233, 0.3);
+}
+
+/* Owner Scroll-Interactive Executive Modules */
+.exec-module {
+    opacity: 0.48;
+    transform: translateY(18px) scale(0.988);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.55s ease,
+                border-color 0.55s ease;
+}
+.exec-module.is-active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.blue-panel {
+    background: linear-gradient(160deg, #ffffff 0%, #f8fbff 100%);
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    box-shadow: 0 10px 30px -12px rgba(15, 39, 98, 0.12);
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+}
